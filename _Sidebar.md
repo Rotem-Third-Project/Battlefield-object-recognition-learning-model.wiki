@@ -1,1 +1,1 @@
-https://linear.app/hyundairotem-ai2/projects/view/%ED%83%80%EC%9E%84%EB%9D%BC%EC%9D%B8-b52e809573e5?layout=timeline&ordering=sortOrder&grouping=none&subGrouping=none&zoomScale=100
+[타임라인](https://linear.app/hyundairotem-ai2/projects/view/%ED%83%80%EC%9E%84%EB%9D%BC%EC%9D%B8-b52e809573e5?layout=timeline&ordering=sortOrder&grouping=none&subGrouping=none&zoomScale=100)
