@@ -30,9 +30,8 @@ end
 
 %% 🔗 연결 흐름
 SimInput --> Detect
-SimInput --> Threat
 Detect --> Track
-Track --> Threat
+Detect --> Threat
 Threat --> Decision
 Decision --> APIConn
 APIConn --> Dashboard
