@@ -1,3 +1,4 @@
+### <div align="right"> [`➔`](D.-System-architecture) </div>
 # <div align=center> 기능 소개 </div>
 ### 1. 적군 탐지
 _이미지 삽입 예정_ <br>
