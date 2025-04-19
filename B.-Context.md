@@ -1,4 +1,4 @@
-### <div align="right"> [`➔`](c.Feature) </div>
+### <div align="right"> [`➔`](c.Features) </div>
 # <div align=center> 목차 </div>
 
 #### C. 기능 소개
