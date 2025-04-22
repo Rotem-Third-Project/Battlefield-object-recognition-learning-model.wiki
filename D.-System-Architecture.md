@@ -1,4 +1,4 @@
-### <div align="right"> [`➔`](E.-Progress-Status) </div>
+### <div align="right"> [`➔`](E.-Model-Evaluation) </div>
 # <div align=center> 시스템 아키텍처 </div>
 
 ```mermaid
