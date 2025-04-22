@@ -51,8 +51,6 @@ class Dashboard uiStyle;
 
 style Sim_Screen fill:#F0F8FF,stroke:#4682B4,stroke-width:2px;
 style MCP_Model fill:#E6F7FF,stroke:#1E90FF,stroke-width:2px;
-style MCP_Context fill:#FFF5E5,stroke:#FFA500,stroke-width:2px;
-style MCP_Protocol fill:#F0FFF0,stroke:#2E8B57,stroke-width:2px;
 style MCP fill:#F5F5FF,stroke:#6C63FF,stroke-width:2px;
 style User_UI fill:#FDF5E6,stroke:#DAA520,stroke-width:2px;
 
