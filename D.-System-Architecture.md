@@ -46,8 +46,8 @@ flowchart TD
     Infer --> Threat
     Threat --> Decision
 
-    SimInput -- 이미지 --> Receive
-    SimLog -- 로그 --> HandleLog
+    SimInput -- POST --> Receive
+    SimLog -- POST --> HandleLog
     HandleLog -- 로그 표시 --> UI
 
     Receive -- 이미지 --> AI_Module
@@ -57,7 +57,7 @@ flowchart TD
     Polling -- 결과 표시 --> UI
     UI -- 입력 --> Receive
 
-    FastAPI -- 명령 전송 --> SimExec
+    FastAPI -- GET --> SimExec
     
 
     User -- 상호작용 --> Dashboard
