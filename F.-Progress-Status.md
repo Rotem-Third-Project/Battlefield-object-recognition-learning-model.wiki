@@ -1,4 +1,4 @@
-### <div align="right"> [`➔`](F.-Forward-Plan) </div>
+### <div align="right"> [`➔`](G.-Forward-Plan) </div>
 # <div align = center> 진행 상황 보고 </div>
 ---
 ## 시뮬레이터 기능 미구현 이슈
