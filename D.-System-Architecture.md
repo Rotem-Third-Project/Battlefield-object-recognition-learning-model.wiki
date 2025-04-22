@@ -1,57 +1,82 @@
 
+
 # <div align=center> 시스템 아키텍처 </div>
 
 ```mermaid
 flowchart TD
 
-%% 🧱 시뮬레이터 입력
-subgraph Sim_Screen ["🧱 시뮬레이터 입력"]
-    SimInput[🖼 이미지 데이터 수집]
-end
-
-%% 🧠 MCP 서버 구성
-subgraph MCP ["🧠 MCP 서버 "]
-
-    subgraph MCP_Model ["📦 모델"]
-        Detect[🔍 객체 탐지 - YOLOv8]
-        Threat[⚠️ 위협 분석 - CNN 기반]
-        Track[📍 객체 추적 - DeepSORT / Kalman]
-        Decision[🎯 우선순위 판단 로직]
+    %% 🎮 시뮬레이터
+    subgraph Sim_Screen [🧱 시뮬레이터]
+        direction TB
+        SimInput["이미지 프레임 전송 📸"]
+        SimLog["로그 및 상태 정보 📝"]
+        SimExec["명령 실행 장치 ⚙️"]
     end
 
-end
+    %% 📡 FastAPI 서버
+    subgraph FastAPI [📡 FastAPI 서버]
+        direction TB
+        Receive["이미지 수신 및 명령 처리 📥"]
+        HandleLog["로그 정보 처리 ⚙️"]
+        Respond["결과 응답 (JSON) 📤"]
+    end
 
-%% 🌐 백엔드 및 사용자 인터페이스
-APIConn[🔗 FastAPI 기반 통신 모듈]
+    %% 📦 AI 처리 모듈
+    subgraph AI_Module [📦 AI 처리 모듈]
+        direction TB
+        Infer["YOLOv8n 객체 탐지 🔍"]
+        Track["추적 (DeepSORT / Kalman / PID) 🎯"]
+        Threat["위협 분석 (Efficientnet b0) ⚠️"]
+        Decision["타겟 우선순위 판단 (Priority Q) ✅"]
+    end
 
-subgraph User_UI ["🖥 실시간 대시보드"]
-    Dashboard[📊 UI 시각화 패널]
-end
+    %% 🖥 대시보드
+    subgraph Dashboard [🖥️ 실시간 대시보드]
+        direction LR
+        UI["UI 입력 / 출력 패널 ⌨️"]
+        Polling["이미지처리 결과 요청 🔄"]
+    end
 
-%% 🔗 연결 흐름
-SimInput --> Detect
-Detect --> Track
-Detect --> Threat
-Threat --> Decision
-Decision --> APIConn
-APIConn --> Dashboard
+    %% 👤 사용자
+    User[사용자 🧑]
 
-%% 🎨 스타일 정의
-classDef inputStyle fill:#F0F8FF,stroke:#4682B4,stroke-width:2px;
-classDef modelStyle fill:#E6F7FF,stroke:#1E90FF,stroke-width:2px;
-classDef apiStyle fill:#FFFACD,stroke:#FF8C00,stroke-width:2px;
-classDef uiStyle fill:#FDF5E6,stroke:#DAA520,stroke-width:2px;
+    %% 🔗 흐름
 
-class SimInput inputStyle;
-class Detect,Threat modelStyle;
-class Track contextStyle;
-class Decision protocolStyle;
-class APIConn apiStyle;
-class Dashboard uiStyle;
+    Infer --> Track
+    Infer --> Threat
+    Threat --> Decision
 
-style Sim_Screen fill:#F0F8FF,stroke:#4682B4,stroke-width:2px;
-style MCP_Model fill:#E6F7FF,stroke:#1E90FF,stroke-width:2px;
-style MCP fill:#F5F5FF,stroke:#6C63FF,stroke-width:2px;
-style User_UI fill:#FDF5E6,stroke:#DAA520,stroke-width:2px;
+    SimInput -- 이미지 --> Receive
+    SimLog -- 로그 --> HandleLog
+    HandleLog -- 로그 표시 --> UI
 
+    Receive -- 이미지 --> AI_Module
+    AI_Module -- AI 처리 결과 --> Respond
+
+    Respond -- 결과 --> Polling
+    Polling -- 결과 표시 --> UI
+    UI -- 입력 --> Receive
+
+    FastAPI -- 명령 전송 --> SimExec
+    
+
+    User -- 상호작용 --> Dashboard
+    UI -- 정보 표시 --> User
+
+    %% 🎨 스타일
+    classDef simStyle fill:#E0F7FA,stroke:#00ACC1,stroke-width:2px;
+    classDef apiStyle fill:#FFF3E0,stroke:#FB8C00,stroke-width:2px;
+    classDef modelStyle fill:#F3E5F5,stroke:#8E24AA,stroke-width:2px;
+    classDef uiStyle fill:#F1F8E9,stroke:#689F38,stroke-width:2px;
+
+    class SimInput,SimLog,SimExec simStyle;
+    class Receive,Respond,HandleLog apiStyle;
+    class Infer,Track,Threat,Decision modelStyle;
+    class UI,Polling uiStyle;
+
+    style Sim_Screen fill:#E0F7FA,stroke:#00ACC1,stroke-width:2px;
+    style FastAPI fill:#FFF3E0,stroke:#FB8C00,stroke-width:2px;
+    style AI_Module fill:#F3E5F5,stroke:#8E24AA,stroke-width:2px;
+    style Dashboard fill:#F1F8E9,stroke:#689F38,stroke-width:2px;
+    style User fill:#FFECB3,stroke:#FFC107,stroke-width:2px;
 ```
