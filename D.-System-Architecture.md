@@ -56,7 +56,7 @@ flowchart TD
     Polling -- 결과 표시 --> UI
     UI -- 입력 --> Receive
 
-    FastAPI -- GET --> SimExec
+    Receive -- GET --> SimExec
     
 
     User -- 상호작용 --> Dashboard
