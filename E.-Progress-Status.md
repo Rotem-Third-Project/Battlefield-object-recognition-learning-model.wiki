@@ -5,7 +5,7 @@
 ## 영상
 ## 자동 조준 시연 영상
 
-[자동조준 시연 영상 보기](attachments/auto_aim.mp4)
+[자동조준 시연 영상 보기](https://github.com/user-attachments/assets/cf7b024a-816c-4950-8866-2567dbad4f3f)
 
 
 ---
