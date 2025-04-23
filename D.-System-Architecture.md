@@ -17,7 +17,7 @@ flowchart TD
         direction TB
         Receive["이미지 수신 및 명령 처리 📥"]
         HandleLog["로그 정보 처리 ⚙️"]
-        Respond["결과 응답 📤"]
+        Respond["결과 응답 (JSON) 📤"]
     end
 
     %% 📦 AI 처리 모듈
