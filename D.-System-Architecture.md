@@ -5,7 +5,7 @@
 flowchart LR
     %% 🎮 시뮬레이터
     subgraph Sim_Screen [🧱 시뮬레이터]
-        direction TB
+        direction LR
         SimInput["이미지 프레임 전송 📸"]
         SimLog["로그 및 상태 정보 📝"]
         SimExec["명령 실행 장치 ⚙️"]
@@ -16,11 +16,11 @@ flowchart LR
         Receive["이미지 수신 및 명령 처리 📥"]
         HandleLog["로그 정보 처리 ⚙️"]
         subgraph AI_Module [📦 AI 처리 모듈]
-            direction TB
-            Infer["YOLOv8n 객체 탐지 🔍 + DeepSORT 객체 추적 "]
-            Track["자동조준 (Kalman / PID) 🎯"]
-            Threat["위협 분석 (Efficientnet b0) ⚠️"]
-            Decision["타겟 우선순위 판단 (Priority Q) ✅"]
+            direction LR
+            Infer["YOLOv8n 객체 탐지 <br> + DeepSORT 객체 추적 🔍"]
+            Track["자동조준 <br> (Kalman / PID) 🎯"]
+            Threat["위협 분석 <br> (Efficientnet b0) ⚠️"]
+            Decision["타겟 우선순위 판단 <br> (Priority Q) ✅"]
         end
 
         Respond["결과 응답 (JSON) 📤"]
