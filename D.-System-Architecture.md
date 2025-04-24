@@ -2,7 +2,7 @@
 # <div align=center> 시스템 아키텍처 </div>
 
 ```mermaid
-flowchart TD
+flowchart LR
     %% 🎮 시뮬레이터
     subgraph Sim_Screen [🧱 시뮬레이터]
         direction TB
