@@ -16,7 +16,7 @@ flowchart LR
         Receive["이미지 수신 및 명령 처리 📥"]
         HandleLog["로그 정보 처리 ⚙️"]
         subgraph AI_Module [📦 AI 처리 모듈]
-            direction LR
+            direction TB
             Infer["YOLOv8n 객체 탐지 <br> + DeepSORT 객체 추적 🔍"]
             Track["자동조준 <br> (Kalman / PID) 🎯"]
             Threat["위협 분석 <br> (Efficientnet b0) ⚠️"]
