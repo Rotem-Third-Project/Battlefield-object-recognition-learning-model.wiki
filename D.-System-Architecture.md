@@ -23,8 +23,8 @@ flowchart TD
     %% 📦 AI 처리 모듈
     subgraph AI_Module [📦 AI 처리 모듈]
         direction TB
-        Infer["YOLOv8n 객체 탐지 🔍"]
-        Track["추적 (DeepSORT / Kalman / PID) 🎯"]
+        Infer["YOLOv8n 객체 탐지 🔍 + DeepSORT 추적 "]
+        Track["자동조준 ( Kalman / PID) 🎯"]
         Threat["위협 분석 (Efficientnet b0) ⚠️"]
         Decision["타겟 우선순위 판단 (Priority Q) ✅"]
     end
