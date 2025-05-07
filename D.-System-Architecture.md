@@ -1,66 +1,96 @@
-### <div align="right"> [`➔`](E.-Model-Evaluation) </div>
-# <div align=center> 시스템 아키텍처 </div>
-
 ```mermaid
-flowchart TB
- subgraph Dashboard["🖥️ 실시간 대시보드"]
-    direction TB
-        UI["UI 입출력 패널 ⌨️"]
-        Stream["이미지처리 결과 요청 🔄"]
-  end
- subgraph Sim_Screen["🧱 시뮬레이터"]
-    direction TB
-        SimExec["명령 실행 장치 ⚙️"]
-        SimInput["이미지 프레임 전송 📸"]
-        SimLog["로그 및 상태 정보 📝"]
-  end
- subgraph AI_Module["📦 AI 처리 모듈"]
-    direction TB
-        Infer["YOLOv8n 객체 탐지 <br> + DeepSORT 객체 추적 🔍"]
-        Track["자동조준 <br> (Kalman / PID) 🎯"]
-        Threat["위협 분석 <br> (Efficientnet b0) ⚠️"]
-        Decision["타겟 우선순위 판단 <br> (Priority Q) ✅"]
-  end
- subgraph FastAPI["📡 FastAPI 서버"]
-    direction TB
-        Receive["이미지 수신 명령 처리 📥"]
-        HandleLog["로그 정보 처리 ⚙️"]
-        AI_Module
-        Respond["결과 응답 (JSON) 📤"]
-  end
-    User(["사용자 🧑"]) <-- 상호작용 --> Dashboard
-    Infer --> Track & Threat
-    Threat --> Decision
-    Decision --> Respond
-    SimInput -- POST --> Receive
-    SimLog -- POST --> HandleLog
-    HandleLog -- 로그 표시 --> UI
-    SimExec -- GET --o Receive
-    Receive -- 이미지 --> Infer
-    Respond -- 결과 --> Stream
-    Stream -- 결과 표시 --> UI
-    UI -- 입력 --> Receive
-     UI:::uiStyle
-     Stream:::uiStyle
-     SimExec:::simStyle
-     SimInput:::simStyle
-     SimLog:::simStyle
-     Infer:::modelStyle
-     Track:::modelStyle
-     Threat:::modelStyle
-     Decision:::modelStyle
-     Receive:::apiStyle
-     HandleLog:::apiStyle
-     Respond:::apiStyle
-     User:::Rose
-    classDef simStyle fill:#E0F7FA,stroke:#00ACC1,stroke-width:2px
-    classDef apiStyle fill:#FFF3E0,stroke:#FB8C00,stroke-width:2px
-    classDef modelStyle fill:#F3E5F5,stroke:#8E24AA,stroke-width:2px
-    classDef uiStyle fill:#F1F8E9,stroke:#689F38,stroke-width:2px
-    classDef Rose stroke-width:1px, stroke-dasharray:none, stroke:#FF5978, fill:#FFDFE5, color:#8E2236
-    style AI_Module fill:#F3E5F5,stroke:#8E24AA,stroke-width:2px
-    style User fill:#FFECB3,stroke:#FFC107,stroke-width:2px
-    style Dashboard fill:#F1F8E9,stroke:#689F38,stroke-width:2px
-    style Sim_Screen fill:#E0F7FA,stroke:#00ACC1,stroke-width:2px
-    style FastAPI fill:#FFF3E0,stroke:#FB8C00,stroke-width:2px
+%%{ init: { "theme": "default", "flowchart": { "curve": "stepBefore" } } }%%
+flowchart TD
+    %%---------------------------------
+    %% 시뮬레이터 (상단)
+    %%---------------------------------
+    subgraph Simulator["🧱 시뮬레이터"]
+        Frame["화면 출력 📺"]
+        Status["상태 정보 전송 (/info) 🔄"]
+        Control["명령 수신 (/get_action) 🎯"]
+    end
+
+    %%---------------------------------
+    %% FastAPI 서버 (중앙)
+    %%---------------------------------
+    subgraph FastAPI["📡 FastAPI 서버"]
+        Capture["화면 캡처 (mss) 🖥️"]
+        Encode["인코딩 + detect 호출 🔄"]
+
+        subgraph AI["🧠 AI 판단 알고리즘"]
+            Detect["YOLO + EfficientNet 추론 🔍"]
+            ThreatEval["위협도 평가 🔥"]
+            PriorityDecision["우선순위 판단 ✅"]
+            AutoAim["자동조준 🎯"]
+        end
+
+        ROISetter["/set_roi 📏"]
+        VideoFeed["/video_feed (MJPEG) 🔗"]
+        ObjectAPI["/get_detected_objects 📝"]
+        ReceiveSimLog["/info 수신 📝"]
+        ReceiveCommand["/get_action 제공 🎮"]
+    end
+
+    %%---------------------------------
+    %% Dashboard (하단)
+    %%---------------------------------
+    subgraph Dashboard["🖥️ 실시간 대시보드"]
+        UI["UI 입력 ⌨️"]
+        Stream["영상 스트림 (MJPEG) 🎥"]
+        ROIUpdate["뷰포트 크기 보고 🔄"]
+        BBoxRender["BBox 렌더링 🟥"]
+        ObjectTable["객체 테이블 📊"]
+        HUD["HUD 패널 (속도/위치/체력) ⚙️"]
+    end
+
+    %%---------------------------------
+    %% 데이터 흐름
+    %%---------------------------------
+    Frame --> Capture
+    Capture --> Encode
+    Encode --> Detect
+
+    Detect --> ThreatEval
+    Detect --> AutoAim
+    ThreatEval --> PriorityDecision
+    PriorityDecision --> AutoAim
+
+    PriorityDecision --> ObjectAPI
+    Encode --> VideoFeed
+    VideoFeed --> Stream
+
+    ObjectAPI --> BBoxRender
+    ObjectAPI --> ObjectTable
+
+    ROIUpdate --> ROISetter
+    ROISetter --> Capture
+
+    UI -- 입력 --> FastAPI
+
+    Status -- POST --> ReceiveSimLog
+    ReceiveSimLog --> HUD
+
+    ReceiveCommand --> Control
+
+    %%---------------------------------
+    %% 스타일 클래스 지정 (노드 스타일)
+    %%---------------------------------
+    classDef simNode fill:#E0F7FA,stroke:#00ACC1,stroke-width:2px,color:#004D40
+    classDef apiNode fill:#FFF3E0,stroke:#FB8C00,stroke-width:2px,color:#BF360C
+    classDef aiNode fill:#E1BEE7,stroke:#8E24AA,stroke-width:2px,color:#4A148C
+    classDef uiNode fill:#E8F5E9,stroke:#2E7D32,stroke-width:2px,color:#1B5E20
+
+    class Frame,Status,Control simNode
+    class Capture,Encode,ROISetter,VideoFeed,ObjectAPI,ReceiveSimLog,ReceiveCommand apiNode
+    class Detect,ThreatEval,PriorityDecision,AutoAim aiNode
+    class UI,Stream,ROIUpdate,BBoxRender,ObjectTable,HUD uiNode
+
+    %%---------------------------------
+    %% 서브그래프 스타일 (박스 스타일)
+    %% 최신 Mermaid에서는 서브그래프 스타일이 별도로 가능
+    %%---------------------------------
+    style Simulator fill:#B3E5FC,stroke:#0288D1,stroke-width:3px,color:#01579B
+    style FastAPI fill:#FFE082,stroke:#F57C00,stroke-width:3px,color:#E65100
+    style AI fill:#F3E5F5,stroke:#6A1B9A,stroke-width:3px,color:#4A148C
+    style Dashboard fill:#C8E6C9,stroke:#2E7D32,stroke-width:3px,color:#1B5E20
 ```
