@@ -6,13 +6,12 @@ flowchart TD
     %%---------------------------------
     subgraph Simulator["🧱 시뮬레이터"]
         Frame["화면 출력 📺"]
-        Status["상태 정보 전송 (/info) 🔄"]
-        Control["명령 수신 (/get_action) 🎯"]
+        Status["상태 정보 송신 🔄"]
+        Control["명령 수신 🎯"]
     end
 
     %%---------------------------------
     %% FastAPI 서버 (중앙)
-    %%---------------------------------
     subgraph FastAPI["📡 FastAPI 서버"]
         Capture["화면 캡처 (mss) 🖥️"]
         Encode["인코딩 + detect 호출 🔄"]
@@ -24,23 +23,20 @@ flowchart TD
             AutoAim["자동조준 🎯"]
         end
 
-        ROISetter["/set_roi 📏"]
-        VideoFeed["/video_feed (MJPEG) 🔗"]
-        ObjectAPI["/get_detected_objects 📝"]
-        ReceiveSimLog["/info 수신 📝"]
-        ReceiveCommand["/get_action 제공 🎮"]
+        ROISetter["ROI 설정"]
+        ReceiveSimLog["상태 정보 처리"]
+        ReceiveCommand["조준/명령 제공"]
     end
 
     %%---------------------------------
     %% Dashboard (하단)
-    %%---------------------------------
     subgraph Dashboard["🖥️ 실시간 대시보드"]
         UI["UI 입력 ⌨️"]
-        Stream["영상 스트림 (MJPEG) 🎥"]
+        Stream["영상 스트림 🎥"]
         ROIUpdate["뷰포트 크기 보고 🔄"]
         BBoxRender["BBox 렌더링 🟥"]
         ObjectTable["객체 테이블 📊"]
-        HUD["HUD 패널 (속도/위치/체력) ⚙️"]
+        HUD["HUD 패널 ⚙️"]
     end
 
     %%---------------------------------
@@ -51,46 +47,56 @@ flowchart TD
     Encode --> Detect
 
     Detect --> ThreatEval
-    Detect --> AutoAim
     ThreatEval --> PriorityDecision
     PriorityDecision --> AutoAim
+    Detect --> AutoAim
 
-    PriorityDecision --> ObjectAPI
-    Encode --> VideoFeed
-    VideoFeed --> Stream
+    %% ✅ 주석 화살표들
+    PriorityDecision -->|BBox 데이터 제공| BBoxRender
+    PriorityDecision -->|객체 테이블 제공| ObjectTable
+    Encode -->|영상 스트림 제공| Stream
+    ROIUpdate -->|ROI 크기 보고| Capture
+    Status -->|상태 정보 송신| ReceiveSimLog
 
-    ObjectAPI --> BBoxRender
-    ObjectAPI --> ObjectTable
-
-    ROIUpdate --> ROISetter
-    ROISetter --> Capture
-
-    UI -- 입력 --> FastAPI
-
-    Status -- POST --> ReceiveSimLog
+    UI --> FastAPI
     ReceiveSimLog --> HUD
-
     ReceiveCommand --> Control
 
     %%---------------------------------
     %% 스타일 클래스 지정 (노드 스타일)
     %%---------------------------------
-    classDef simNode fill:#E0F7FA,stroke:#00ACC1,stroke-width:2px,color:#004D40
-    classDef apiNode fill:#FFF3E0,stroke:#FB8C00,stroke-width:2px,color:#BF360C
-    classDef aiNode fill:#E1BEE7,stroke:#8E24AA,stroke-width:2px,color:#4A148C
-    classDef uiNode fill:#E8F5E9,stroke:#2E7D32,stroke-width:2px,color:#1B5E20
+    classDef simNode fill:#B3E5FC,stroke:#0288D1,stroke-width:2px,color:#004D40
+    classDef apiNode fill:#FFE082,stroke:#FB8C00,stroke-width:2px,color:#BF360C
+    classDef aiNode fill:#D6E4FF,stroke:#3C7DD9,stroke-width:2px,color:#01579B
+    classDef uiNode fill:#C8E6C9,stroke:#2E7D32,stroke-width:2px,color:#1B5E20
 
     class Frame,Status,Control simNode
-    class Capture,Encode,ROISetter,VideoFeed,ObjectAPI,ReceiveSimLog,ReceiveCommand apiNode
+    class Capture,Encode,ROISetter,ReceiveSimLog,ReceiveCommand apiNode
     class Detect,ThreatEval,PriorityDecision,AutoAim aiNode
     class UI,Stream,ROIUpdate,BBoxRender,ObjectTable,HUD uiNode
 
     %%---------------------------------
-    %% 서브그래프 스타일 (박스 스타일)
-    %% 최신 Mermaid에서는 서브그래프 스타일이 별도로 가능
+    %% 서브그래프 색상
     %%---------------------------------
     style Simulator fill:#B3E5FC,stroke:#0288D1,stroke-width:3px,color:#01579B
     style FastAPI fill:#FFE082,stroke:#F57C00,stroke-width:3px,color:#E65100
-    style AI fill:#F3E5F5,stroke:#6A1B9A,stroke-width:3px,color:#4A148C
+    style AI fill:#F5F5FF,stroke:#6C63FF,stroke-width:3px
     style Dashboard fill:#C8E6C9,stroke:#2E7D32,stroke-width:3px,color:#1B5E20
+
+    %%---------------------------------
+    %% 주석 화살표 스타일 (출발 노드 색상, 굵기 3px)
+    %%---------------------------------
+
+    %% PriorityDecision 출발 (AI → 파랑)
+    linkStyle 7 stroke:#3C7DD9,stroke-width:3px
+    linkStyle 8 stroke:#3C7DD9,stroke-width:3px
+
+    %% Encode 출발 (API → 주황)
+    linkStyle 9 stroke:#FB8C00,stroke-width:3px
+
+    %% ROIUpdate 출발 (Dashboard → 초록)
+    linkStyle 10 stroke:#2E7D32,stroke-width:3px
+
+    %% Status 출발 (Simulator → 하늘색)
+    linkStyle 11 stroke:#0288D1,stroke-width:3px
 ```
