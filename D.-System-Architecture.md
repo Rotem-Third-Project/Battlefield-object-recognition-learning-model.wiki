@@ -63,10 +63,10 @@ flowchart TB
     %%---------------------------------
     %% 노드 스타일
     %%---------------------------------
-    classDef simNode fill:#E3F2FD,stroke:#1565C0,stroke-width:2px,color:#0D47A1
-    classDef apiNode fill:#FFF3E0,stroke:#FB8C00,stroke-width:2px,color:#4E342E
-    classDef aiNode fill:#ECEFF1,stroke:#455A64,stroke-width:2px,color:#212121
-    classDef uiNode fill:#E0F7FA,stroke:#00838F,stroke-width:2px,color:#004D40
+    classDef simNode fill:#B3E5FC,stroke:#0288D1,stroke-width:2px,color:#004D40
+    classDef apiNode fill:#FFE082,stroke:#FB8C00,stroke-width:2px,color:#BF360C
+    classDef aiNode fill:#D6E4FF,stroke:#3C7DD9,stroke-width:2px,color:#01579B
+    classDef uiNode fill:#C8E6C9,stroke:#2E7D32,stroke-width:2px,color:#1B5E20
 
     %% 노드 적용
     class Frame,Status,Control simNode
@@ -77,17 +77,17 @@ flowchart TB
     %%---------------------------------
     %% 서브그래프 스타일
     %%---------------------------------
-    style Simulator fill:#E3F2FD,stroke:#1565C0,stroke-width:3px,color:#0D47A1
-    style FastAPI fill:#FFF3E0,stroke:#FB8C00,stroke-width:3px,color:#4E342E
-    style AI fill:#ECEFF1,stroke:#455A64,stroke-width:3px,color:#212121
-    style Dashboard fill:#E0F7FA,stroke:#00838F,stroke-width:3px,color:#004D40
+    style Simulator fill:#B3E5FC,stroke:#0288D1,stroke-width:3px,color:#01579B
+    style FastAPI fill:#FFE082,stroke:#F57C00,stroke-width:3px,color:#E65100
+    style AI fill:#F5F5FF,stroke:#3C7DD9,stroke-width:3px
+    style Dashboard fill:#C8E6C9,stroke:#2E7D32,stroke-width:3px,color:#1B5E20
 
     %%---------------------------------
-    %% 주석 화살표 스타일 → 진한 파랑 강조
+    %% 주석 화살표 스타일
     %%---------------------------------
-    linkStyle 0 stroke:#1976D2,stroke-width:3px
-    linkStyle 1 stroke:#1976D2,stroke-width:3px
-    linkStyle 2 stroke:#1976D2,stroke-width:3px
-    linkStyle 3 stroke:#1976D2,stroke-width:3px
-    linkStyle 4 stroke:#1976D2,stroke-width:3px
+    linkStyle 0 stroke:#3C7DD9,stroke-width:3px
+    linkStyle 1 stroke:#3C7DD9,stroke-width:3px
+    linkStyle 2 stroke:#FB8C00,stroke-width:3px
+    linkStyle 3 stroke:#2E7D32,stroke-width:3px
+    linkStyle 4 stroke:#0288D1,stroke-width:3px
 ```
