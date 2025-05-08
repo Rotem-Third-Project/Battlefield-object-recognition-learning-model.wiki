@@ -1,5 +1,5 @@
 ```mermaid
-%%{init: { "theme": "default", "flowchart": { "curve": "stepBefore" } } }%%
+%%{init: { "theme": "default", "flowchart": { "curve": "linear" } } }%%
 flowchart TB
 
     %%---------------------------------
