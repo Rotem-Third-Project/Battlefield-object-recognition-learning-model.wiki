@@ -24,11 +24,11 @@ flowchart TB
     subgraph FastAPI["📡 FastAPI 서버"]
         Capture["화면 캡처 (mss)"]
         Encode["인코딩 + detect 호출"]
+        AutoAim["자동조준"]
 
         subgraph AI["AI 판단 알고리즘"]
-            Detect["YOLO + EfficientNet 추론"]
-            ThreatEval["위협도 평가<br>우선순위 판단"]
-            AutoAim["자동조준"]
+            Detect["YOLO 추론"]
+            ThreatEval["EfficientNet<br>위협도 평가<br>+ 우선순위 판단"]            
         end
 
         ROISetter["ROI 설정"]
@@ -70,8 +70,8 @@ flowchart TB
 
     %% 노드 적용
     class Frame,Status,Control simNode
-    class Capture,Encode,ROISetter,ReceiveSimLog,ReceiveCommand apiNode
-    class Detect,ThreatEval,AutoAim aiNode
+    class Capture,Encode,ROISetter,ReceiveSimLog,ReceiveCommand,AutoAim apiNode
+    class Detect,ThreatEval aiNode
     class UI,Stream,ROIUpdate,BBoxRender,ObjectTable,HUD uiNode
 
     %%---------------------------------
